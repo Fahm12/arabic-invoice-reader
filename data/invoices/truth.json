@@ -1,0 +1,416 @@
+{
+  "invoice_01": {
+    "invoice_number": "1043",
+    "supplier": "مؤسسة الدلتا للتجارة",
+    "invoice_date": "2026-09-03",
+    "due_date": "2026-10-17",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "صلصة طماطم جالون",
+        "quantity": 29,
+        "unit_price": 410,
+        "line_total": 11890
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 12,
+        "unit_price": 480,
+        "line_total": 5760
+      },
+      {
+        "item": "صلصة طماطم جالون",
+        "quantity": 40,
+        "unit_price": 410,
+        "line_total": 16400
+      },
+      {
+        "item": "دقيق فاخر 25 كجم",
+        "quantity": 7,
+        "unit_price": 640,
+        "line_total": 4480
+      },
+      {
+        "item": "صلصة طماطم جالون",
+        "quantity": 20,
+        "unit_price": 410,
+        "line_total": 8200
+      }
+    ],
+    "subtotal": 46730,
+    "vat": 6542.2,
+    "total": 53272.2,
+    "arabic_digits": false,
+    "total_page": 2
+  },
+  "invoice_02": {
+    "invoice_number": "1044",
+    "supplier": "شركة الأمل للمواد البلاستيكية",
+    "invoice_date": "2026-09-27",
+    "due_date": "2026-10-28",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "شاي ناعم 500 جم",
+        "quantity": 29,
+        "unit_price": 175,
+        "line_total": 5075
+      },
+      {
+        "item": "دقيق فاخر 25 كجم",
+        "quantity": 40,
+        "unit_price": 640,
+        "line_total": 25600
+      }
+    ],
+    "subtotal": 30675,
+    "vat": 4294.5,
+    "total": 34969.5,
+    "arabic_digits": false,
+    "total_page": 1
+  },
+  "invoice_03": {
+    "invoice_number": "1045",
+    "supplier": "الشركة المصرية لأدوات المائدة",
+    "invoice_date": "2026-08-01",
+    "due_date": "2026-09-15",
+    "vat_rate": 0.05,
+    "lines": [
+      {
+        "item": "سكر أبيض 50 كجم",
+        "quantity": 3,
+        "unit_price": 1250,
+        "line_total": 3750
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 16,
+        "unit_price": 480,
+        "line_total": 7680
+      }
+    ],
+    "subtotal": 11430,
+    "vat": 571.5,
+    "total": 12001.5,
+    "arabic_digits": true,
+    "total_page": 1
+  },
+  "invoice_04": {
+    "invoice_number": "1046",
+    "supplier": "شركة النيل للتوريدات الغذائية",
+    "invoice_date": "2026-08-03",
+    "due_date": "2026-09-17",
+    "vat_rate": 0.05,
+    "lines": [
+      {
+        "item": "صلصة طماطم جالون",
+        "quantity": 38,
+        "unit_price": 410,
+        "line_total": 15580
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 34,
+        "unit_price": 480,
+        "line_total": 16320
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 19,
+        "unit_price": 480,
+        "line_total": 9120
+      },
+      {
+        "item": "صلصة طماطم جالون",
+        "quantity": 1,
+        "unit_price": 410,
+        "line_total": 410
+      }
+    ],
+    "subtotal": 41430,
+    "vat": 2071.5,
+    "total": 43501.5,
+    "arabic_digits": false,
+    "total_page": 1
+  },
+  "invoice_05": {
+    "invoice_number": "1047",
+    "supplier": "مؤسسة الدلتا للتجارة",
+    "invoice_date": "2026-02-19",
+    "due_date": "2026-03-28",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "شاي ناعم 500 جم",
+        "quantity": 36,
+        "unit_price": 175,
+        "line_total": 6300
+      },
+      {
+        "item": "زيت طعام 20 لتر",
+        "quantity": 17,
+        "unit_price": 2100,
+        "line_total": 35700
+      },
+      {
+        "item": "مياه معدنية كرتونة",
+        "quantity": 15,
+        "unit_price": 95,
+        "line_total": 1425
+      },
+      {
+        "item": "مناديل ورقية عبوة 24",
+        "quantity": 2,
+        "unit_price": 320,
+        "line_total": 640
+      }
+    ],
+    "subtotal": 44065,
+    "vat": 6169.1,
+    "total": 50234.1,
+    "arabic_digits": false,
+    "total_page": 2
+  },
+  "invoice_06": {
+    "invoice_number": "1048",
+    "supplier": "شركة الأمل للمواد البلاستيكية",
+    "invoice_date": "2026-07-23",
+    "due_date": "2026-08-28",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "زيت طعام 20 لتر",
+        "quantity": 19,
+        "unit_price": 2100,
+        "line_total": 39900
+      },
+      {
+        "item": "شاي ناعم 500 جم",
+        "quantity": 5,
+        "unit_price": 175,
+        "line_total": 875
+      },
+      {
+        "item": "سكر أبيض 50 كجم",
+        "quantity": 1,
+        "unit_price": 1250,
+        "line_total": 1250
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 14,
+        "unit_price": 480,
+        "line_total": 6720
+      },
+      {
+        "item": "سكر أبيض 50 كجم",
+        "quantity": 31,
+        "unit_price": 1250,
+        "line_total": 38750
+      }
+    ],
+    "subtotal": 87495,
+    "vat": 12249.3,
+    "total": 99744.3,
+    "arabic_digits": true,
+    "total_page": 1
+  },
+  "invoice_07": {
+    "invoice_number": "1049",
+    "supplier": "الشركة المصرية لأدوات المائدة",
+    "invoice_date": "2026-04-05",
+    "due_date": "2026-05-19",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "زيت طعام 20 لتر",
+        "quantity": 37,
+        "unit_price": 2100,
+        "line_total": 77700
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 18,
+        "unit_price": 480,
+        "line_total": 8640
+      },
+      {
+        "item": "مياه معدنية كرتونة",
+        "quantity": 6,
+        "unit_price": 95,
+        "line_total": 570
+      },
+      {
+        "item": "مناديل ورقية عبوة 24",
+        "quantity": 22,
+        "unit_price": 320,
+        "line_total": 7040
+      },
+      {
+        "item": "سكر أبيض 50 كجم",
+        "quantity": 27,
+        "unit_price": 1250,
+        "line_total": 33750
+      }
+    ],
+    "subtotal": 127700,
+    "vat": 17878.0,
+    "total": 145578.0,
+    "arabic_digits": false,
+    "total_page": 1
+  },
+  "invoice_08": {
+    "invoice_number": "1050",
+    "supplier": "شركة النيل للتوريدات الغذائية",
+    "invoice_date": "2026-09-22",
+    "due_date": "2026-10-28",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "سكر أبيض 50 كجم",
+        "quantity": 4,
+        "unit_price": 1250,
+        "line_total": 5000
+      },
+      {
+        "item": "صلصة طماطم جالون",
+        "quantity": 32,
+        "unit_price": 410,
+        "line_total": 13120
+      }
+    ],
+    "subtotal": 18120,
+    "vat": 2536.8,
+    "total": 20656.8,
+    "arabic_digits": false,
+    "total_page": 1
+  },
+  "invoice_09": {
+    "invoice_number": "1051",
+    "supplier": "مؤسسة الدلتا للتجارة",
+    "invoice_date": "2026-07-13",
+    "due_date": "2026-08-27",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "صلصة طماطم جالون",
+        "quantity": 33,
+        "unit_price": 410,
+        "line_total": 13530
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 9,
+        "unit_price": 480,
+        "line_total": 4320
+      },
+      {
+        "item": "شاي ناعم 500 جم",
+        "quantity": 25,
+        "unit_price": 175,
+        "line_total": 4375
+      }
+    ],
+    "subtotal": 22225,
+    "vat": 3111.5,
+    "total": 25336.5,
+    "arabic_digits": true,
+    "total_page": 2
+  },
+  "invoice_10": {
+    "invoice_number": "1052",
+    "supplier": "شركة الأمل للمواد البلاستيكية",
+    "invoice_date": "2026-11-20",
+    "due_date": "2026-12-28",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "سكر أبيض 50 كجم",
+        "quantity": 18,
+        "unit_price": 1250,
+        "line_total": 22500
+      },
+      {
+        "item": "مناديل ورقية عبوة 24",
+        "quantity": 2,
+        "unit_price": 320,
+        "line_total": 640
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 12,
+        "unit_price": 480,
+        "line_total": 5760
+      }
+    ],
+    "subtotal": 28900,
+    "vat": 4046.0,
+    "total": 32946.0,
+    "arabic_digits": false,
+    "total_page": 1
+  },
+  "invoice_11": {
+    "invoice_number": "1053",
+    "supplier": "الشركة المصرية لأدوات المائدة",
+    "invoice_date": "2026-10-01",
+    "due_date": "2026-11-15",
+    "vat_rate": 0.14,
+    "lines": [
+      {
+        "item": "سكر أبيض 50 كجم",
+        "quantity": 10,
+        "unit_price": 1250,
+        "line_total": 12500
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 29,
+        "unit_price": 480,
+        "line_total": 13920
+      }
+    ],
+    "subtotal": 26420,
+    "vat": 3698.8,
+    "total": 30118.8,
+    "arabic_digits": false,
+    "total_page": 1
+  },
+  "invoice_12": {
+    "invoice_number": "1054",
+    "supplier": "شركة النيل للتوريدات الغذائية",
+    "invoice_date": "2026-06-12",
+    "due_date": "2026-07-26",
+    "vat_rate": 0.05,
+    "lines": [
+      {
+        "item": "مناديل ورقية عبوة 24",
+        "quantity": 25,
+        "unit_price": 320,
+        "line_total": 8000
+      },
+      {
+        "item": "زيت طعام 20 لتر",
+        "quantity": 5,
+        "unit_price": 2100,
+        "line_total": 10500
+      },
+      {
+        "item": "زيت طعام 20 لتر",
+        "quantity": 14,
+        "unit_price": 2100,
+        "line_total": 29400
+      },
+      {
+        "item": "أكواب بلاستيك 1000 قطعة",
+        "quantity": 1,
+        "unit_price": 480,
+        "line_total": 480
+      }
+    ],
+    "subtotal": 48380,
+    "vat": 2419.0,
+    "total": 50799.0,
+    "arabic_digits": true,
+    "total_page": 1
+  }
+}

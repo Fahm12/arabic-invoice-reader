@@ -1,0 +1,14 @@
+{
+  "invoices": 12,
+  "field_accuracy": {
+    "invoice_number": 1.0,
+    "subtotal": 1.0,
+    "vat": 1.0,
+    "total": 1.0,
+    "vat_rate": 1.0
+  },
+  "dates_both_correct": 1.0,
+  "total_page_correct": 1.0,
+  "arithmetic_consistent": 1.0,
+  "failures": []
+}
