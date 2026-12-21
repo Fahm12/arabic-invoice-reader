@@ -1,0 +1,15 @@
+{
+  "filled": {
+    "g3.pdf": {
+      "source": "Wafeq e-invoicing sample invoice",
+      "total": 1000.0,
+      "subtotal": 1000.0,
+      "vat": null,
+      "invoice_date": "2022-07-04",
+      "invoice_number": "238"
+    }
+  },
+  "blank": {
+    "g2.pdf": "Egyptian sales order invoice form, blank"
+  }
+}

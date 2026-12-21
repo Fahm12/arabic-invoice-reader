@@ -1,0 +1,58 @@
+{
+  "inv_a.pdf": {
+    "source": "ZATCA e-invoicing SDK sample, Simplified_Invoice.pdf",
+    "total": 231.15,
+    "subtotal": 201.0,
+    "vat": 30.15,
+    "invoice_date": "2022-08-17",
+    "invoice_number": "SME00010"
+  },
+  "inv_b.pdf": {
+    "source": "ZATCA e-invoicing SDK sample, Simplified Tax Invoice with Zero Rated Item.pdf",
+    "total": 75.0,
+    "subtotal": 71.74,
+    "vat": 3.26,
+    "invoice_date": "2022-09-07",
+    "invoice_number": "123456"
+  },
+  "inv_c.pdf": {
+    "source": "Al-Badr Sales, real Saudi supplier simplified tax invoice",
+    "total": 57.5,
+    "subtotal": 50.0,
+    "vat": 7.5,
+    "invoice_date": "2024-03-24",
+    "invoice_number": "9"
+  },
+  "inv_d.pdf": {
+    "source": "aqiderp.com simplified tax invoice template",
+    "total": 1523.75,
+    "subtotal": 1325.0,
+    "vat": 198.75,
+    "invoice_date": "2026-10-13",
+    "invoice_number": "SI-2026-0458"
+  },
+  "inv_e.pdf": {
+    "source": "ZATCA e-invoicing SDK sample, Standard_Invoice.pdf",
+    "total": 4.6,
+    "subtotal": 4.0,
+    "vat": 0.6,
+    "invoice_date": "2022-09-07",
+    "invoice_number": "SME00023"
+  },
+  "inv_g.pdf": {
+    "source": "ZATCA e-invoicing SDK sample, Export invoice.pdf",
+    "total": 15000.0,
+    "subtotal": 15000.0,
+    "vat": 0.0,
+    "invoice_date": "2022-09-07",
+    "invoice_number": "123456"
+  },
+  "inv_h.pdf": {
+    "source": "ZATCA e-invoicing SDK sample, Exempt Tax Invoice.pdf",
+    "total": 3300.0,
+    "subtotal": 3000.0,
+    "vat": 300.0,
+    "invoice_date": "2022-09-07",
+    "invoice_number": "123456"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "filled": {
+    "h10.pdf": {
+      "source": "unitedmadac.com Arabic sales invoice",
+      "total": 200.0,
+      "subtotal": 200.0,
+      "vat": 0.0,
+      "invoice_date": null,
+      "invoice_number": null
+    },
+    "h13.pdf": {
+      "source": "aqiderp.com standard invoice template",
+      "total": 9110.0,
+      "subtotal": 9110.0,
+      "vat": null,
+      "invoice_date": "2026-10-13",
+      "invoice_number": "INV-0001"
+    },
+    "h14.pdf": {
+      "source": "aqiderp.com standard tax invoice template",
+      "total": 9565.5,
+      "subtotal": 9110.0,
+      "vat": 455.5,
+      "invoice_date": "2026-10-13",
+      "invoice_number": "INV-2026-0001"
+    }
+  },
+  "blank": {
+    "h6.pdf": "invoicefatura.com UAE tax invoice template, blank",
+    "h7.pdf": "msofficegeek.com UAE VAT invoice template in Arabic, blank",
+    "h11.pdf": "mini-tax.com sales invoice template in Arabic, blank"
+  }
+}
