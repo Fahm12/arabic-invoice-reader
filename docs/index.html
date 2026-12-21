@@ -73,8 +73,10 @@ function fold(text) {
   return text.normalize("NFKC")
     .replace(/[\u064b-\u0652\u0640]/g, "")
     .replace(/[\u0623\u0625\u0622]/g, "\u0627").replace(/\u0649/g, "\u064a")
-    .replace(/\u0629/g, "\u0647");
+    .replace(/\u0629/g, "\u0647")
+    .replace(/\u0627+/g, "\u0627");
 }
+function wordKey(w) { return w.replace(/^ال/, ""); }
 function clean(text) { return fold((text || "").replace(BIDI, "")).trim(); }
 function toNumber(text) {
   let s = clean(text).replace(/[٠-٩٫٬]/g, ch => AR_DIGITS[ch] || ch).replace(/,/g, "");
@@ -84,9 +86,9 @@ function toNumber(text) {
 function reversed(s) { return s.split("").reverse().join(""); }
 function hasLabel(line, labels) {
   // Arabic in a PDF can come back word-reversed and in any order, so match word by word.
-  const words = line.split(/\s+/).filter(Boolean);
+  const words = fold(line).split(/\s+/).filter(Boolean).map(wordKey);
   return labels.some(label => {
-    const wanted = fold(label).split(/\s+/).filter(Boolean);
+    const wanted = fold(label).split(/\s+/).filter(Boolean).map(wordKey);
     return wanted.every(w => words.some(rw => rw === w || rw === reversed(w)));
   });
 }
