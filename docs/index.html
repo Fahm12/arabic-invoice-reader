@@ -127,8 +127,9 @@ function pick(rows, labels, preferMax) {
 function pickDate(rows, labels) {
   const row = bestRow(rows, labels, {needNumbers: false});
   if (!row) return null;
-  const text = row.text.replace(/[\u0660-\u0669]/g, ch => AR_DIGITS[ch] || ch);
-  const match = text.match(/\d{2}-\d{2}-\d{4}/);
+  const text = row.text.replace(/[\u0660-\u0669]/g, ch => AR_DIGITS[ch] || ch)
+                       .replace(/\s*[-/]\s*/g, "-");
+  const match = text.match(/\d{1,2}-\d{1,2}-\d{2,4}/);
   return match ? {value: match[0], page: row.page} : null;
 }
 function pickRate(rows) {
