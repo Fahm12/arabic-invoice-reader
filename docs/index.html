@@ -207,6 +207,13 @@ document.getElementById("sample").addEventListener("click", async () => {
   render(await rowsFromPdf(new Uint8Array(buffer)));
 });
 
+if (new URLSearchParams(location.search).get("debug")) {
+  fetch("sample.pdf").then(r => r.arrayBuffer()).then(b => rowsFromPdf(new Uint8Array(b))).then(r => {
+    const box = document.getElementById("out");
+    box.innerHTML = "<pre style='white-space:pre-wrap;font-size:12px'>" +
+      r.rows.slice(0, 16).map(x => x.page + " | " + x.text.slice(0, 120) + " | " + JSON.stringify(x.numbers)).join("\n") + "</pre>";
+  });
+}
 if (new URLSearchParams(location.search).get("sample")) {
   fetch("sample.pdf")
     .then(r => { if (!r.ok) throw new Error("sample.pdf " + r.status); return r.arrayBuffer(); })
