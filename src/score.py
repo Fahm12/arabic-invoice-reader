@@ -26,7 +26,10 @@ FIELDS = ["invoice_number", "subtotal", "vat", "total", "vat_rate"]
 def close(a, b, tolerance: float = 0.02) -> bool:
     if a is None or b is None:
         return False
-    return abs(float(a) - float(b)) <= tolerance
+    try:
+        return abs(float(str(a).replace(",", "")) - float(str(b).replace(",", ""))) <= tolerance
+    except ValueError:
+        return str(a).strip() == str(b).strip()
 
 
 def main() -> None:

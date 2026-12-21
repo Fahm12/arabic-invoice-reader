@@ -1,0 +1,65 @@
+{
+  "h10.pdf": {
+    "total": 200.0,
+    "subtotal": 200.0,
+    "vat": 0.0,
+    "invoice_date": null,
+    "invoice_number": null,
+    "arithmetic_consistent": true,
+    "pages": 1
+  },
+  "h11.pdf": {
+    "total": null,
+    "subtotal": null,
+    "vat": null,
+    "invoice_date": null,
+    "invoice_number": null,
+    "arithmetic_consistent": false,
+    "pages": 1
+  },
+  "h13.pdf": {
+    "total": 9110.0,
+    "subtotal": 9110.0,
+    "vat": null,
+    "invoice_date": null,
+    "invoice_number": "INV-0001",
+    "arithmetic_consistent": false,
+    "pages": 1
+  },
+  "h14.pdf": {
+    "total": 9565.5,
+    "subtotal": 9110.0,
+    "vat": 455.5,
+    "invoice_date": null,
+    "invoice_number": "INV-2026-0001",
+    "arithmetic_consistent": true,
+    "pages": 1
+  },
+  "h5.pdf": {
+    "total": null,
+    "subtotal": null,
+    "vat": 1.0,
+    "invoice_date": null,
+    "invoice_number": "4",
+    "arithmetic_consistent": false,
+    "pages": 14
+  },
+  "h6.pdf": {
+    "total": null,
+    "subtotal": 1.0,
+    "vat": null,
+    "invoice_date": null,
+    "invoice_number": null,
+    "arithmetic_consistent": false,
+    "pages": 1
+  },
+  "h7.pdf": {
+    "total": null,
+    "subtotal": null,
+    "vat": null,
+    "invoice_date": null,
+    "invoice_number": null,
+    "arithmetic_consistent": false,
+    "pages": 1
+  }
+}

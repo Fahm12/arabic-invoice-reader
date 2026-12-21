@@ -1,33 +1,33 @@
 {
-  "invoices": 3,
-  "checks": 15,
-  "correct": 2,
-  "accuracy": 0.133,
+  "invoices": 7,
+  "checks": 35,
+  "correct": 18,
+  "accuracy": 0.514,
   "per_field": {
-    "total": 0.0,
-    "subtotal": 0.0,
-    "vat": 0.0,
-    "invoice_date": 0.333,
-    "invoice_number": 0.333
+    "total": 0.286,
+    "subtotal": 0.143,
+    "vat": 1.0,
+    "invoice_date": 0.286,
+    "invoice_number": 0.857
   },
   "rows": [
     {
       "file": "inv_a.pdf",
       "fields": {
         "total": {
-          "got": null,
+          "got": 2022.0,
           "want": 231.15,
           "ok": false
         },
         "subtotal": {
-          "got": null,
+          "got": 30.15,
           "want": 201.0,
           "ok": false
         },
         "vat": {
-          "got": null,
+          "got": 30.15,
           "want": 30.15,
-          "ok": false
+          "ok": true
         },
         "invoice_date": {
           "got": null,
@@ -35,9 +35,39 @@
           "ok": false
         },
         "invoice_number": {
-          "got": null,
+          "got": "SME00010",
           "want": "SME00010",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file": "inv_b.pdf",
+      "fields": {
+        "total": {
+          "got": 2022.0,
+          "want": 75.0,
           "ok": false
+        },
+        "subtotal": {
+          "got": 3.26,
+          "want": 71.74,
+          "ok": false
+        },
+        "vat": {
+          "got": 3.26,
+          "want": 3.26,
+          "ok": true
+        },
+        "invoice_date": {
+          "got": null,
+          "want": "2022-09-07",
+          "ok": false
+        },
+        "invoice_number": {
+          "got": "123456",
+          "want": "123456",
+          "ok": true
         }
       }
     },
@@ -45,9 +75,9 @@
       "file": "inv_c.pdf",
       "fields": {
         "total": {
-          "got": 50.0,
+          "got": 57.5,
           "want": 57.5,
-          "ok": false
+          "ok": true
         },
         "subtotal": {
           "got": null,
@@ -55,19 +85,19 @@
           "ok": false
         },
         "vat": {
-          "got": null,
+          "got": 7.5,
           "want": 7.5,
-          "ok": false
+          "ok": true
         },
         "invoice_date": {
-          "got": null,
+          "got": "2024-03-24",
           "want": "2024-03-24",
-          "ok": false
+          "ok": true
         },
         "invoice_number": {
-          "got": 9.0,
-          "want": 9,
-          "ok": true
+          "got": null,
+          "want": "9",
+          "ok": false
         }
       }
     },
@@ -75,19 +105,19 @@
       "file": "inv_d.pdf",
       "fields": {
         "total": {
-          "got": 1325.0,
+          "got": 1523.75,
           "want": 1523.75,
-          "ok": false
+          "ok": true
         },
         "subtotal": {
-          "got": null,
+          "got": 1325.0,
           "want": 1325.0,
-          "ok": false
+          "ok": true
         },
         "vat": {
-          "got": null,
+          "got": 198.75,
           "want": 198.75,
-          "ok": false
+          "ok": true
         },
         "invoice_date": {
           "got": "2026-10-13",
@@ -95,9 +125,99 @@
           "ok": true
         },
         "invoice_number": {
-          "got": null,
+          "got": "SI-2026-0458",
           "want": "SI-2026-0458",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file": "inv_e.pdf",
+      "fields": {
+        "total": {
+          "got": 2022.0,
+          "want": 4.6,
           "ok": false
+        },
+        "subtotal": {
+          "got": 0.6,
+          "want": 4.0,
+          "ok": false
+        },
+        "vat": {
+          "got": 0.6,
+          "want": 0.6,
+          "ok": true
+        },
+        "invoice_date": {
+          "got": null,
+          "want": "2022-09-07",
+          "ok": false
+        },
+        "invoice_number": {
+          "got": "SME00023",
+          "want": "SME00023",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file": "inv_g.pdf",
+      "fields": {
+        "total": {
+          "got": 2022.0,
+          "want": 15000.0,
+          "ok": false
+        },
+        "subtotal": {
+          "got": 0.0,
+          "want": 15000.0,
+          "ok": false
+        },
+        "vat": {
+          "got": 0.0,
+          "want": 0.0,
+          "ok": true
+        },
+        "invoice_date": {
+          "got": null,
+          "want": "2022-09-07",
+          "ok": false
+        },
+        "invoice_number": {
+          "got": "123456",
+          "want": "123456",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file": "inv_h.pdf",
+      "fields": {
+        "total": {
+          "got": 2022.0,
+          "want": 3300.0,
+          "ok": false
+        },
+        "subtotal": {
+          "got": 300.0,
+          "want": 3000.0,
+          "ok": false
+        },
+        "vat": {
+          "got": 300.0,
+          "want": 300.0,
+          "ok": true
+        },
+        "invoice_date": {
+          "got": null,
+          "want": "2022-09-07",
+          "ok": false
+        },
+        "invoice_number": {
+          "got": "123456",
+          "want": "123456",
+          "ok": true
         }
       }
     }

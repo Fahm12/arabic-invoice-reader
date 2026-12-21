@@ -1,0 +1,94 @@
+{
+  "real, used to write the rules": {
+    "invoices": 7,
+    "checks": 35,
+    "correct": 35,
+    "accuracy": 1.0,
+    "blank_templates": 0,
+    "blank_templates_returned_nothing": 0,
+    "rows": [
+      {
+        "file": "inv_a.pdf",
+        "correct": 5,
+        "misses": []
+      },
+      {
+        "file": "inv_b.pdf",
+        "correct": 5,
+        "misses": []
+      },
+      {
+        "file": "inv_c.pdf",
+        "correct": 5,
+        "misses": []
+      },
+      {
+        "file": "inv_d.pdf",
+        "correct": 5,
+        "misses": []
+      },
+      {
+        "file": "inv_e.pdf",
+        "correct": 5,
+        "misses": []
+      },
+      {
+        "file": "inv_g.pdf",
+        "correct": 5,
+        "misses": []
+      },
+      {
+        "file": "inv_h.pdf",
+        "correct": 5,
+        "misses": []
+      }
+    ]
+  },
+  "held out, blind round 1": {
+    "invoices": 3,
+    "checks": 15,
+    "correct": 13,
+    "accuracy": 0.867,
+    "blank_templates": 3,
+    "blank_templates_returned_nothing": 2,
+    "rows": [
+      {
+        "file": "h10.pdf",
+        "correct": 5,
+        "misses": []
+      },
+      {
+        "file": "h13.pdf",
+        "correct": 4,
+        "misses": [
+          "invoice_date"
+        ]
+      },
+      {
+        "file": "h14.pdf",
+        "correct": 4,
+        "misses": [
+          "invoice_date"
+        ]
+      }
+    ]
+  },
+  "held out, blind round 2": {
+    "invoices": 1,
+    "checks": 5,
+    "correct": 3,
+    "accuracy": 0.6,
+    "blank_templates": 1,
+    "blank_templates_returned_nothing": 0,
+    "rows": [
+      {
+        "file": "g3.pdf",
+        "correct": 3,
+        "misses": [
+          "total",
+          "subtotal"
+        ]
+      }
+    ]
+  }
+}

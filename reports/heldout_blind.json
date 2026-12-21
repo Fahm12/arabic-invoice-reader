@@ -1,0 +1,101 @@
+{
+  "set": "held-out, measured blind: predictions saved before any page was read",
+  "invoices": 3,
+  "checks": 15,
+  "correct": 13,
+  "accuracy": 0.867,
+  "blank_templates": 3,
+  "blank_templates_returned_nothing": false,
+  "rows": [
+    {
+      "file": "h10.pdf",
+      "fields": {
+        "total": {
+          "got": 200.0,
+          "want": 200.0,
+          "ok": true
+        },
+        "subtotal": {
+          "got": 200.0,
+          "want": 200.0,
+          "ok": true
+        },
+        "vat": {
+          "got": 0.0,
+          "want": 0.0,
+          "ok": true
+        },
+        "invoice_date": {
+          "got": null,
+          "want": null,
+          "ok": true
+        },
+        "invoice_number": {
+          "got": null,
+          "want": null,
+          "ok": true
+        }
+      }
+    },
+    {
+      "file": "h13.pdf",
+      "fields": {
+        "total": {
+          "got": 9110.0,
+          "want": 9110.0,
+          "ok": true
+        },
+        "subtotal": {
+          "got": 9110.0,
+          "want": 9110.0,
+          "ok": true
+        },
+        "vat": {
+          "got": null,
+          "want": null,
+          "ok": true
+        },
+        "invoice_date": {
+          "got": null,
+          "want": "2026-10-13",
+          "ok": false
+        },
+        "invoice_number": {
+          "got": "INV-0001",
+          "want": "INV-0001",
+          "ok": true
+        }
+      }
+    },
+    {
+      "file": "h14.pdf",
+      "fields": {
+        "total": {
+          "got": 9565.5,
+          "want": 9565.5,
+          "ok": true
+        },
+        "subtotal": {
+          "got": 9110.0,
+          "want": 9110.0,
+          "ok": true
+        },
+        "vat": {
+          "got": 455.5,
+          "want": 455.5,
+          "ok": true
+        },
+        "invoice_date": {
+          "got": null,
+          "want": "2026-10-13",
+          "ok": false
+        },
+        "invoice_number": {
+          "got": "INV-2026-0001",
+          "want": "INV-2026-0001",
+          "ok": true
+        }
+      }
+    }
+  ]
+}

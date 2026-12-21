@@ -1,0 +1,20 @@
+{
+  "g2.pdf": {
+    "total": null,
+    "subtotal": null,
+    "vat": 10.0,
+    "invoice_date": null,
+    "invoice_number": null,
+    "arithmetic_consistent": false,
+    "pages": 1
+  },
+  "g3.pdf": {
+    "total": null,
+    "subtotal": null,
+    "vat": null,
+    "invoice_date": "2022-07-04",
+    "invoice_number": "238",
+    "arithmetic_consistent": false,
+    "pages": 1
+  }
+}
