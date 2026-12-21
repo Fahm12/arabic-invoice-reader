@@ -103,11 +103,20 @@ async function rowsFromPdf(data) {
       const y = Math.round(it.transform[5] / 6) * 6;
       const x = it.transform[4];
       if (!lines.has(y)) lines.set(y, []);
-      lines.get(y).push({ x, str: it.str });
+      lines.get(y).push({ x, str: it.str, width: it.width || 0 });
     }
     for (const [y, words] of lines) {
       words.sort((a, b) => b.x - a.x);
-      const text = words.map(w => w.str).join(" ");
+      // Arabic often arrives one glyph per item: rebuild words from the gaps between them.
+      let text = "";
+      let previous = null;
+      for (const word of words) {
+        if (previous === null) { text = word.str; previous = word; continue; }
+        const gap = previous.x - (word.x + (word.width || 0));
+        const join = gap > 1.2 ? " " : "";
+        text += join + word.str;
+        previous = word;
+      }
       const numbers = words.filter(w => !w.str.includes("%") && !w.str.includes("٪"))
         .map(w => toNumber(w.str)).filter(v => v !== null);
       rows.push({ page: p, text: clean(text), numbers });
