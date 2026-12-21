@@ -77,7 +77,12 @@ function toNumber(text) {
 }
 function reversed(s) { return s.split("").reverse().join(""); }
 function hasLabel(line, labels) {
-  return labels.some(l => line.includes(l) || line.includes(reversed(l)));
+  // Arabic in a PDF can come back word-reversed and in any order, so match word by word.
+  const words = line.split(/\s+/).filter(Boolean);
+  return labels.some(label => {
+    const wanted = label.split(/\s+/).filter(Boolean);
+    return wanted.every(w => words.some(rw => rw === w || rw === reversed(w)));
+  });
 }
 
 async function rowsFromPdf(data) {
@@ -89,7 +94,7 @@ async function rowsFromPdf(data) {
     const items = content.items.filter(it => it.str && it.str.trim());
     const lines = new Map();
     for (const it of items) {
-      const y = Math.round(it.transform[5] / 4) * 4;
+      const y = Math.round(it.transform[5] / 6) * 6;
       const x = it.transform[4];
       if (!lines.has(y)) lines.set(y, []);
       lines.get(y).push({ x, str: it.str });
