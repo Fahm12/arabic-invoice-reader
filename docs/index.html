@@ -84,76 +84,59 @@ function toNumber(text) {
   return m ? parseFloat(m[0]) : null;
 }
 function reversed(s) { return s.split("").reverse().join(""); }
-function hasLabel(line, labels) {
-  // Arabic in a PDF can come back word-reversed and in any order, so match word by word.
-  const words = fold(line).split(/\s+/).filter(Boolean).map(wordKey);
-  return labels.some(label => {
-    const wanted = fold(label).split(/\s+/).filter(Boolean).map(wordKey);
-    return wanted.every(w => words.some(rw => rw === w || rw === reversed(w)));
-  });
+function squash(text) {
+  return fold(text).replace(/[\d\u0660-\u0669.,%()\-]/g, " ").replace(/\s+/g, "");
 }
-
-async function rowsFromPdf(data) {
-  const pdf = await pdfjsLib.getDocument({ data }).promise;
-  const rows = [];
-  for (let p = 1; p <= pdf.numPages; p++) {
-    const page = await pdf.getPage(p);
-    const content = await page.getTextContent();
-    const items = content.items.filter(it => it.str && it.str.trim());
-    const lines = new Map();
-    for (const it of items) {
-      const y = Math.round(it.transform[5] / 6) * 6;
-      const x = it.transform[4];
-      if (!lines.has(y)) lines.set(y, []);
-      lines.get(y).push({ x, str: it.str, width: it.width || 0 });
+function editDistance(a, b) {
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let previous = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j++) {
+      current[j] = Math.min(previous[j] + 1, current[j - 1] + 1,
+                            previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     }
-    for (const [y, words] of lines) {
-      words.sort((a, b) => b.x - a.x);
-      // Arabic often arrives one glyph per item: rebuild words from the gaps between them.
-      let text = "";
-      let previous = null;
-      for (const word of words) {
-        if (previous === null) { text = word.str; previous = word; continue; }
-        const gap = previous.x - (word.x + (word.width || 0));
-        const join = gap > 1.2 ? " " : "";
-        text += join + word.str;
-        previous = word;
-      }
-      const numbers = words.filter(w => !w.str.includes("%") && !w.str.includes("٪"))
-        .map(w => toNumber(w.str)).filter(v => v !== null);
-      rows.push({ page: p, text: clean(text), numbers });
-    }
+    previous = current;
   }
-  return { rows, pages: pdf.numPages };
+  return previous[b.length];
 }
-
-function pick(rows, labels) {
+function similarity(a, b) {
+  if (!a || !b) return 0;
+  if (a.includes(b) || b.includes(a)) return 1;
+  return 1 - editDistance(a, b) / Math.max(a.length, b.length);
+}
+function bestRow(rows, labels, options) {
+  const needNumbers = !options || options.needNumbers !== false;
+  const minimum = (options && options.minimum) || 0.72;
+  let best = null;
   for (const row of rows) {
-    if (hasLabel(row.text, labels) && row.numbers.length) {
-      return { value: row.numbers[0], page: row.page };
-    }
+    if (needNumbers && !row.numbers.length) continue;
+    const text = squash(row.text);
+    const score = Math.max(...labels.map(label => similarity(text, squash(label))));
+    if (!best || score > best.score) best = {row, score};
   }
-  return null;
+  return best && best.score >= minimum ? best.row : null;
+}
+function pick(rows, labels, preferMax) {
+  const row = bestRow(rows, labels);
+  if (!row) return null;
+  const value = preferMax ? Math.max(...row.numbers) : row.numbers[0];
+  return {value, page: row.page};
 }
 function pickDate(rows, labels) {
-  for (const row of rows) {
-    if (hasLabel(row.text, labels)) {
-      const s = row.text.replace(/[٠-٩]/g, ch => AR_DIGITS[ch] || ch);
-      const m = s.match(/\d{2}-\d{2}-\d{4}/);
-      if (m) return { value: m[0], page: row.page };
-    }
-  }
-  return null;
+  const row = bestRow(rows, labels, {needNumbers: false});
+  if (!row) return null;
+  const text = row.text.replace(/[\u0660-\u0669]/g, ch => AR_DIGITS[ch] || ch);
+  const match = text.match(/\d{2}-\d{2}-\d{4}/);
+  return match ? {value: match[0], page: row.page} : null;
 }
 function pickRate(rows) {
-  for (const row of rows) {
-    if (hasLabel(row.text, LABELS.vat)) {
-      const s = row.text.replace(/[٠-٩]/g, ch => AR_DIGITS[ch] || ch);
-      const m = s.match(/%\s*(\d+)|(\d+)\s*%/);
-      if (m) return parseInt(m[1] || m[2], 10);
-    }
-  }
-  return null;
+  const row = bestRow(rows, LABELS.vat, {needNumbers: false});
+  if (!row) return null;
+  const text = row.text.replace(/[\u0660-\u0669]/g, ch => AR_DIGITS[ch] || ch);
+  const match = text.match(/%\s*(\d+)|(\d+)\s*%/);
+  return match ? parseInt(match[1] || match[2], 10) : null;
 }
 
 function money(v) { return v === null || v === undefined ? "غير موجود" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
@@ -162,7 +145,7 @@ function render(result) {
   const { rows, pages } = result;
   const total = pick(rows, LABELS.total);
   const subtotal = pick(rows, LABELS.subtotal);
-  const vat = pick(rows, LABELS.vat);
+  const vat = pick(rows, LABELS.vat, true);
   const rate = pickRate(rows);
   const invoiceDate = pickDate(rows, LABELS.invoice_date);
   const dueDate = pickDate(rows, LABELS.due_date);
