@@ -1,0 +1,41 @@
+{
+  "vocabulary_words": 28624,
+  "documents": 4,
+  "arabic_tokens": 212,
+  "known_word_share_best": 0.6556,
+  "known_word_share_without_direction_detection": 0.0188,
+  "per_document": [
+    {
+      "file": "invoice_01.pdf",
+      "arabic_tokens": 57,
+      "known_straight": 0.0175,
+      "known_reversed": 0.614,
+      "reading_order": "reversed",
+      "best_known_share": 0.614
+    },
+    {
+      "file": "invoice_02.pdf",
+      "arabic_tokens": 46,
+      "known_straight": 0.0217,
+      "known_reversed": 0.7391,
+      "reading_order": "reversed",
+      "best_known_share": 0.7391
+    },
+    {
+      "file": "invoice_03.pdf",
+      "arabic_tokens": 55,
+      "known_straight": 0.0182,
+      "known_reversed": 0.6364,
+      "reading_order": "reversed",
+      "best_known_share": 0.6364
+    },
+    {
+      "file": "invoice_04.pdf",
+      "arabic_tokens": 54,
+      "known_straight": 0.0185,
+      "known_reversed": 0.6481,
+      "reading_order": "reversed",
+      "best_known_share": 0.6481
+    }
+  ]
+}

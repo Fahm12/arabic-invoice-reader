@@ -10,9 +10,11 @@ order.
 """
 from __future__ import annotations
 
+import difflib
 import html
 import re
 import subprocess
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from xml.etree import ElementTree
@@ -22,17 +24,32 @@ ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٫", "0123456789.")
 NUMBER = re.compile(r"-?\d[\d,]*\.?\d*")
 
 LABELS = {
-    "total": ("الإجمالي المستحق", "الاجمالي المستحق", "المجموع الكلي", "الإجمالي النهائي"),
+    "total": ("الإجمالي المستحق", "الاجمالي المستحق", "المجموع الكلي", "الإجمالي النهائي",
+              "الإجمالي شامل الضريبة", "الإجمالي مع الضريبة", "المبلغ الإجمالي", "الإجمالي"),
     "subtotal": ("الإجمالي قبل الضريبة", "الاجمالي قبل الضريبة", "المجموع قبل الضريبة"),
-    "vat": ("ضريبة القيمة المضافة",),
-    "invoice_date": ("تاريخ الفاتورة",),
-    "due_date": ("تاريخ الاستحقاق",),
-    "invoice_number": ("فاتورة ضريبية رقم", "رقم الفاتورة"),
+    "vat": ("ضريبة القيمة المضافة", "القيمة المضافة", "مبلغ الضريبة"),
+    "invoice_date": ("تاريخ الفاتورة", "التاريخ", "تاريخ الإصدار"),
+    "due_date": ("تاريخ الاستحقاق", "تاريخ السداد"),
+    "invoice_number": ("فاتورة ضريبية رقم", "رقم الفاتورة", "الرقم التسلسلي", "رقم المستند"),
 }
 
 
 def clean(text: str) -> str:
-    return BIDI.sub("", html.unescape(text)).strip()
+    text = unicodedata.normalize("NFKC", html.unescape(text))
+    return BIDI.sub("", text).strip()
+
+
+def fold(text: str) -> str:
+    """Comparison form: presentation forms folded, diacritics and alef variants unified."""
+    text = re.sub(r"[\u064b-\u0652\u0640]", "", text)
+    text = re.sub("[إأآٱ]", "ا", text).replace("ى", "ي").replace("ة", "ه")
+    return re.sub("ا+", "ا", text)
+
+
+def squash(text: str) -> str:
+    text = fold(text)
+    text = re.sub(r"[\d\u0660-\u0669.,%()\-]", " ", text)
+    return re.sub(r"\s+", "", text)
 
 
 def unshaped(word: str) -> str:
@@ -109,14 +126,35 @@ def group_lines(words: list[Word], tolerance: float = 4.0) -> list[Line]:
     return lines
 
 
-def find_label_value(lines: list[Line], labels: tuple[str, ...]) -> tuple[float, int] | None:
+def label_score(line_text: str, labels: tuple[str, ...]) -> float:
+    text = squash(line_text)
+    if not text:
+        return 0.0
+    best = 0.0
+    for label in labels:
+        wanted = squash(label)
+        if not wanted:
+            continue
+        if wanted in text:
+            return 1.0 + len(wanted) / 1000
+        ratio = difflib.SequenceMatcher(None, text, wanted).ratio()
+        best = max(best, ratio + len(wanted) / 1000)
+    return best
+
+
+def find_label_value(lines: list[Line], labels: tuple[str, ...],
+                     minimum: float = 0.8, prefer_max: bool = False) -> tuple[float, int] | None:
+    best = None
     for line in lines:
-        text = line.text
-        if any(label in text for label in labels):
-            numbers = line.numbers()
-            if numbers:
-                return numbers[0], line.page
-    return None
+        if not line.numbers():
+            continue
+        score = label_score(line.text, labels)
+        if best is None or score > best[0]:
+            best = (score, line)
+    if best is None or best[0] < minimum:
+        return None
+    numbers = best[1].numbers()
+    return (max(numbers) if prefer_max else numbers[0]), best[1].page
 
 
 def extract(path: Path) -> dict:
@@ -124,16 +162,20 @@ def extract(path: Path) -> dict:
     lines = group_lines(words)
     result: dict = {"file": path.name, "pages": max((w.page for w in words), default=0)}
     for key in ("total", "subtotal", "vat", "invoice_number"):
-        found = find_label_value(lines, LABELS[key])
+        found = find_label_value(lines, LABELS[key], prefer_max=(key == "vat"))
         result[key] = found[0] if found else None
         result[f"{key}_page"] = found[1] if found else None
     for key in ("invoice_date", "due_date"):
+        best = None
         for line in lines:
-            if any(label in line.text for label in LABELS[key]):
-                match = re.search(r"\d{2}-\d{2}-\d{4}", line.text.translate(ARABIC_DIGITS))
-                result[key] = match.group(0) if match else None
-                result[f"{key}_page"] = line.page
-                break
+            score = label_score(line.text, LABELS[key])
+            if best is None or score > best[0]:
+                best = (score, line)
+        if best and best[0] >= 0.8:
+            text = re.sub(r"\s*[-/]\s*", "-", best[1].text.translate(ARABIC_DIGITS))
+            match = re.search(r"\d{4}-\d{1,2}-\d{1,2}", text) or re.search(r"\d{1,2}-\d{1,2}-\d{4}", text)
+            result[key] = match.group(0) if match else None
+            result[f"{key}_page"] = best[1].page
     rate = None
     for line in lines:
         if "ضريبة القيمة المضافة" in line.text:

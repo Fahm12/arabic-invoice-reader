@@ -1,0 +1,105 @@
+{
+  "invoices": 3,
+  "checks": 15,
+  "correct": 2,
+  "accuracy": 0.133,
+  "per_field": {
+    "total": 0.0,
+    "subtotal": 0.0,
+    "vat": 0.0,
+    "invoice_date": 0.333,
+    "invoice_number": 0.333
+  },
+  "rows": [
+    {
+      "file": "inv_a.pdf",
+      "fields": {
+        "total": {
+          "got": null,
+          "want": 231.15,
+          "ok": false
+        },
+        "subtotal": {
+          "got": null,
+          "want": 201.0,
+          "ok": false
+        },
+        "vat": {
+          "got": null,
+          "want": 30.15,
+          "ok": false
+        },
+        "invoice_date": {
+          "got": null,
+          "want": "2022-08-17",
+          "ok": false
+        },
+        "invoice_number": {
+          "got": null,
+          "want": "SME00010",
+          "ok": false
+        }
+      }
+    },
+    {
+      "file": "inv_c.pdf",
+      "fields": {
+        "total": {
+          "got": 50.0,
+          "want": 57.5,
+          "ok": false
+        },
+        "subtotal": {
+          "got": null,
+          "want": 50.0,
+          "ok": false
+        },
+        "vat": {
+          "got": null,
+          "want": 7.5,
+          "ok": false
+        },
+        "invoice_date": {
+          "got": null,
+          "want": "2024-03-24",
+          "ok": false
+        },
+        "invoice_number": {
+          "got": 9.0,
+          "want": 9,
+          "ok": true
+        }
+      }
+    },
+    {
+      "file": "inv_d.pdf",
+      "fields": {
+        "total": {
+          "got": 1325.0,
+          "want": 1523.75,
+          "ok": false
+        },
+        "subtotal": {
+          "got": null,
+          "want": 1325.0,
+          "ok": false
+        },
+        "vat": {
+          "got": null,
+          "want": 198.75,
+          "ok": false
+        },
+        "invoice_date": {
+          "got": "2026-10-13",
+          "want": "2026-10-13",
+          "ok": true
+        },
+        "invoice_number": {
+          "got": null,
+          "want": "SI-2026-0458",
+          "ok": false
+        }
+      }
+    }
+  ]
+}
