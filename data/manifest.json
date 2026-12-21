@@ -1,0 +1,173 @@
+{
+  "inv_a.pdf": {
+    "url": "https://erp.threearrowplastic.com/zatca-einvoicing-sdk-Java-238-R3.3.9/Data/Samples/PDF-A3/Simplified_Invoice.pdf",
+    "sha256": "75f1ccb269a49aa4ec942d83ad43bac224946535658bf5a975211ef4fdce98b0",
+    "bytes": 1221440,
+    "pages": "1",
+    "layout": "ZATCA e-invoicing SDK sample: simplified tax invoice, label and figure on separate rows",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "inv_b.pdf": {
+    "url": "https://erp.threearrowplastic.com/zatca-einvoicing-sdk-Java-238-R3.3.9/Data/Samples/PDF-A3/Simplified%20Tax%20Invoice%20with%20Zero%20Rated%20Item.pdf",
+    "sha256": "10c6bf8b67c246c4ed8f608738bda73557af8f97c3ba5b89d268c9e5e76b2bba",
+    "bytes": 1372441,
+    "pages": "2",
+    "layout": "ZATCA SDK sample: simplified invoice with a zero-rated item",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "inv_c.pdf": {
+    "url": "https://albadrsales.com/wp-content/uploads/2023/11/%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%B6%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9-%D9%85%D8%A8%D8%B3%D8%B7%D8%A9-%D8%B1%D9%8A%D8%B3%D8%AA-%D9%84%D9%84%D9%83%D8%A7%D8%B4%D9%8A%D8%B1.pdf",
+    "sha256": "0d122b0986a75ee865fdc9a140cd0040024be52e43e76ed136ffef26dfeed3a1",
+    "bytes": 45826,
+    "pages": "1",
+    "layout": "Real Saudi supplier: single column, label and figure on one row, الصافي for the amount due",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "inv_d.pdf": {
+    "url": "https://aqiderp.com/api/public/templates/simplified-tax-invoice.pdf?lang=ar",
+    "sha256": "2ceb748134c38899ab46769e39b9e4cb0065d08c7afb8091f68736e31f4c0160",
+    "bytes": 26304,
+    "pages": "1",
+    "layout": "Saudi simplified tax invoice template: header row carries number and date together",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "inv_e.pdf": {
+    "url": "https://erp.threearrowplastic.com/zatca-einvoicing-sdk-Java-238-R3.3.9/Data/Samples/PDF-A3/Standard_Invoice.pdf",
+    "sha256": "322e7a501f406d09cb898736e0e82b0632a25fbd2fa2fdc0679f7bdb73ba0b0b",
+    "bytes": 1778954,
+    "pages": "2",
+    "layout": "ZATCA SDK sample: standard tax invoice, two pages, totals on page 2",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "inv_g.pdf": {
+    "url": "https://erp.threearrowplastic.com/zatca-einvoicing-sdk-Java-238-R3.3.9/Data/Samples/PDF-A3/Export%20invoice.pdf",
+    "sha256": "857ffd3ad08f3f97e7c7715772c5f77feaad4fe0cc2ab20b94bc11a927c78295",
+    "bytes": 2002732,
+    "pages": "2",
+    "layout": "ZATCA SDK sample: export invoice, zero-rated in USD",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "inv_h.pdf": {
+    "url": "https://erp.threearrowplastic.com/zatca-einvoicing-sdk-Java-238-R3.3.9/Data/Samples/PDF-A3/Exempt%20Tax%20Invoice.pdf",
+    "sha256": "9065cb2d2b32d6ffb0034ccc3c497c9fbf4a12e18d07790d113ede63a2bbf830",
+    "bytes": 2125435,
+    "pages": "2",
+    "layout": "ZATCA SDK sample: exempt tax invoice, mixed rates",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "h10.pdf": {
+    "url": "https://unitedmadac.com/wp-content/uploads/2024/10/%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%84%D9%88%D9%86-%D8%A7%D8%B2%D8%B1%D9%82-%D9%88%D8%A7%D8%A8%D9%8A%D8%B6-%D8%A8%D8%B3%D9%8A%D8%B7.pdf",
+    "sha256": "289d273f529e26382ecb846bdb13e4904d534854352d5cd85d2dc7a55d0de6f4",
+    "bytes": 38098,
+    "pages": "1",
+    "layout": "Arabic sales invoice, no VAT line, blank number and date",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "h11.pdf": {
+    "url": "https://www.mini-tax.com/assets/downloads/sales-invoice.pdf",
+    "sha256": "e0630ca54448588a3124ca23035cbee12de32168873da2c704558af6742e3ebb",
+    "bytes": 51891,
+    "pages": "1",
+    "layout": "Blank Arabic sales invoice form, dotted fill-in",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "h13.pdf": {
+    "url": "https://aqiderp.com/api/public/templates/invoice.pdf?lang=ar",
+    "sha256": "b35dde5022e6cc0edeedf503478bd71409167971cd5e36b6a323e35ba403805e",
+    "bytes": 20796,
+    "pages": "1",
+    "layout": "Arabic invoice: number, invoice date and due date on one header row",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "h14.pdf": {
+    "url": "https://aqiderp.com/api/public/templates/uae-tax-invoice.pdf?lang=ar",
+    "sha256": "1fc35cff4d51651af6c5ac9d4fdc4afe674f01b02744ac58141c0d545446403d",
+    "bytes": 28570,
+    "pages": "1",
+    "layout": "Arabic tax invoice: same header row, plus subtotal, VAT and total block",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "h6.pdf": {
+    "url": "https://invoicefatura.com/templates/uae-tax-invoice-template-en-ar.pdf",
+    "sha256": "36d75dea4115adf713bcebb16dc5738186660809db117b0ea52648355caff45a",
+    "bytes": 352460,
+    "pages": "1",
+    "layout": "Blank UAE tax invoice template, English and Arabic labels",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "h7.pdf": {
+    "url": "https://msofficegeek.com/wp-content/uploads/2021/12/Printable-UAE-VAT-Invoice-Template-Arabic.pdf",
+    "sha256": "c76be1cb84e6ffc049c18d2d9a14fb3318cda1045e696c624c9ba89b676ae12b",
+    "bytes": 227926,
+    "pages": "1",
+    "layout": "Blank UAE VAT invoice template in Arabic",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "h5.pdf": {
+    "url": "https://portal.jofotara.gov.jo/ccb81f8923f9894ae4aa.pdf",
+    "sha256": "fce5ce2e13da1ecfab36d788b9a2b756187d471fd5d07f4efa509d9d602c4f4a",
+    "bytes": 1003020,
+    "pages": "14",
+    "layout": "Jordan JoFotara portal user guide, 14 pages, not an invoice",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "g2.pdf": {
+    "url": "https://fatora.io/%D9%86%D9%85%D8%A7%D8%B0%D8%AC-%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1-%D8%AC%D8%A7%D9%87%D8%B2%D8%A9/templates/%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA-%D8%AC%D8%A7%D9%87%D8%B2%D8%A9.pdf",
+    "sha256": "82629a32f8c07920bafc8afdeac71d47722c39cf2acd66d1035f2fc0e514d42e",
+    "bytes": 87973,
+    "pages": "1",
+    "layout": "Blank Egyptian sales order form, 10% sales tax printed as a rate",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "g3.pdf": {
+    "url": "https://www.wafeq.com/e-invoicing/sample-invoice.pdf",
+    "sha256": "d656fe7c618344fa074744eb08a564c1f748629d8f0da23727a0182269db15f8",
+    "bytes": 124156,
+    "pages": "1",
+    "layout": "Wafeq sample: amount due as الرصيد المستحق, no VAT line",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "eta_ar.pdf": {
+    "url": "https://eta.gov.eg/sites/default/files/2023-01/Taxpayers-Introductory-Guide-Arabic_v2-2023.pdf",
+    "sha256": "028005da991470647638161bc53344af67d6ece77035ceb0e4f7114dfd6fc0b6",
+    "bytes": 5977651,
+    "pages": "46",
+    "layout": "Egyptian Tax Authority introductory guide, Arabic, 46 pages",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "eta_readiness.pdf": {
+    "url": "https://eta.gov.eg/sites/default/files/2023-01/Taxpayers-Readiness-Guide-Second%20Part-2023.pdf",
+    "sha256": "96d5c7c9e430284c11759361811e7a511a2a1e76946738caef0f786f1b83b863",
+    "bytes": 5389527,
+    "pages": "26",
+    "layout": "Egyptian Tax Authority readiness guide, part two, 26 pages",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  },
+  "zatca.pdf": {
+    "url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Guideline-Examination-Assessment-Correction-Objection-on-VAT-Decision.pdf",
+    "sha256": "b88b43e3931b85838a8ce96f658f09a464627b2c761afa5b3c0ad34d252a3dc7",
+    "bytes": 1578988,
+    "pages": "57",
+    "layout": "ZATCA VAT decision guideline, Arabic, 57 pages",
+    "redistributed_here": false,
+    "why_not": "Third-party document published on someone else's site with no licence that clearly permits copying it here."
+  }
+}

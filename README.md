@@ -51,6 +51,8 @@ What the code does now, all of it general rather than tuned to a file:
 
 `python -m src.score_all` prints the three rounds. `python -m src.score_real` scores the seven-invoice set; `python -m src.score` scores the generated one.
 
+**The PDFs are not in this repo.** They are other people's documents, published on their own sites, with no licence that clearly allows copying them here, and a supplier invoice can carry a VAT number and an address that are not mine to republish. What is here instead is `data/manifest.json`: for each file the source URL, the SHA-256 of the exact file that was measured, its page count, a note on its layout, and why it is not redistributed. `python -m src.fetch_real` downloads them and checks every hash, so anyone can reproduce every number without me republishing anyone's invoice. If a source has changed, the script says so instead of measuring a different file and reporting the old number.
+
 ## The same thing in the browser
 
 `docs/index.html` repeats the extraction in JavaScript so the page needs no server: pdf.js gives each glyph with its position, the page rebuilds words from the gaps between glyphs, groups rows by their y coordinate, and matches labels with an edit-distance score rather than equality. Three details that only show up in a real browser:
