@@ -1,5 +1,7 @@
 # Arabic invoice reader
 
+**Built by Fahmy Waleed** · [LinkedIn](https://www.linkedin.com/in/fahmy-waleed/) · [GitHub](https://github.com/Fahm12)
+
 Drop in an Arabic supplier invoice, ask for the figures, get the number and the page it came from: the total, the VAT and its rate, the invoice and due dates, the invoice number. Then the check that matters to an accountant: does the invoice agree with itself, is the VAT the subtotal times the rate, and is the total the subtotal plus the VAT.
 
 Demo: https://fahm12.github.io/arabic-invoice-reader/ — drop a PDF on the page, or press the sample button. It runs in the browser with pdf.js: the file never leaves the machine.
